@@ -1,7 +1,8 @@
-button{
-    /* color: #003a70 */
-    background-color: #003a70;
-    /* border-radius: 100%; */
-    color: white;
+.status-badge button {
+  background-color: #003a70;
+  color: white;
+  border: 1px solid #87ceeb;
+  padding: 6px 12px;
+  font-weight: bold;
+  cursor: pointer;
 }
-

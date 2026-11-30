@@ -1,0 +1,128 @@
+export const LINKS = {
+  email: 'aymeric.deroudilhe@epitech.eu',
+  github: 'https://github.com/aymericd941',
+  linkedin: 'https://www.linkedin.com/in/aymeric-deroudilhe-a631413a2/',
+  cv: '/cv-aymeric.pdf',
+};
+
+export const CATEGORIES = [
+  { id: 'all', label: 'Tous' },
+  { id: 'cyber', label: 'Cybersécurité' },
+  { id: 'data', label: 'Data & IA' },
+  { id: 'dev', label: 'Développement' },
+];
+
+export const PROJETS = [
+  {
+    id: 'sentinelx',
+    titre: 'Sentinel X',
+    categorie: 'cyber',
+    resume: "Rendre une app web observable et détecter les attaques en temps réel.",
+    texte: "En équipe de 3, sur une application web volontairement vulnérable : la rendre observable (logs + métriques) et capable de détecter les attaques qu'elle subit, puis le prouver en l'attaquant nous-mêmes en local (brute force, SQLi, XSS, IDOR, scan…).",
+    role: "Contrat d'interface des logs JSON entre l'équipe observabilité et l'équipe détection, suite de 27 tests fonctionnels (~96 % des routes couvertes), endpoint /metrics Prometheus et générateur de trafic légitime pour mesurer les faux positifs.",
+    techs: ['Docker', 'Wazuh', 'Prometheus', 'Grafana', 'Node.js'],
+  },
+  {
+    id: 'persona',
+    titre: 'Persona',
+    categorie: 'data',
+    resume: "Chatbot qui envoie une newsletter personnalisée à l'heure choisie.",
+    texte: "Chatbot qui collecte les centres d'intérêt de l'utilisateur, récupère l'actualité depuis plusieurs sources, la résume avec un modèle IA local et envoie une newsletter personnalisée au créneau choisi.",
+    role: "Authentification sécurisée, conformité RGPD et audit de sécurité.",
+    techs: ['n8n', 'PostgreSQL', 'Docker', 'Ollama'],
+  },
+  {
+    id: 'hack-juice',
+    titre: 'Hack and Juice',
+    categorie: 'cyber',
+    resume: "CTF : trouver et exploiter les failles d'un site web peu sécurisé.",
+    texte: "Trouver et exploiter les failles d'un site web peu sécurisé, réussir le plus de challenges possible et monter au classement.",
+    role: "Injections SQL (back et front), OSINT, rédaction des rapports de challenges.",
+    techs: ['Burp Suite', 'FoxyProxy', 'GitHub'],
+  },
+  {
+    id: 'rank-s',
+    titre: 'Rank S Tycoon',
+    categorie: 'dev',
+    resume: "Jeu tycoon 2D en Java : faire grimper sa note d'école de D à S.",
+    texte: "Tycoon / idle 2D où le joueur progresse en réussissant des mini-jeux d'informatique (frappe, debug, hardware, réseau, cybersécurité), puis recrute des élèves qui travaillent pour lui. Conception documentée par un GDD et des diagrammes UML.",
+    techs: ['Java 17', 'Swing / Java2D', 'POO', 'UML'],
+  },
+  {
+    id: 'codewash',
+    titre: 'CodeWash',
+    categorie: 'dev',
+    resume: "Reprendre et nettoyer un projet existant, en binôme.",
+    texte: "Reprise d'une base de code existante en binôme : nettoyage du code, mise en place de tests avec seuils de couverture, installation et lancement reproductibles sur une machine vierge.",
+    techs: ['Refactoring', 'Tests', 'Qualité de code'],
+  },
+  {
+    id: 'job',
+    titre: 'Job Aggregator',
+    categorie: 'dev',
+    resume: "Projet de fin d'année : un site d'annonces d'emploi complet.",
+    texte: "Création d'un site d'annonces d'emploi de bout en bout : back-end, front-end, cybersécurité et data / IA.",
+    techs: ['Back-end', 'Front-end', 'Sécurité', 'Data / IA'],
+  },
+  {
+    id: 'eliza',
+    titre: 'Eliza',
+    categorie: 'data',
+    resume: "Chatbot Telegram relié à un modèle IA pour la vie étudiante.",
+    texte: "Création d'un chatbot Telegram relié à un modèle IA via Ollama, avec pour objectif d'aider à améliorer la vie étudiante.",
+    techs: ['Telegram', 'Ollama', 'IA'],
+  },
+  {
+    id: 'tardis',
+    titre: 'Tardis',
+    categorie: 'data',
+    resume: "Modèle de prédiction en machine learning à partir de données CSV.",
+    texte: "Projet de groupe : à partir de jeux de données (fichiers CSV), créer un modèle de prédiction en machine learning.",
+    techs: ['Python', 'Machine learning', 'CSV'],
+  },
+  {
+    id: 'nextbuy',
+    titre: 'Nextbuy',
+    categorie: 'data',
+    resume: "Prédictions de ventes pour un magasin à partir de ses données.",
+    texte: "Faire des prédictions pour un magasin à partir de ses données (fichiers CSV), dans la continuité du projet Tardis.",
+    techs: ['Python', 'Machine learning', 'CSV'],
+  },
+  {
+    id: 'alice',
+    titre: 'Alice in Wonderland',
+    categorie: 'data',
+    resume: "Explorer une grande banque de livres : résumés, recommandations…",
+    texte: "Sélectionner un livre dans une grande banque de livres et créer des fonctionnalités qui donnent des informations dessus : résumé, livres similaires, etc.",
+    techs: ['Data', 'Recommandation'],
+  },
+  {
+    id: 'etodo',
+    titre: 'E-TODO',
+    categorie: 'dev',
+    resume: "Application de to-do list en ligne, en groupe de 3.",
+    texte: "Création d'une to-do list en ligne, en groupe de 3.",
+    role: "Développement du back-end en Node.js.",
+    techs: ['Node.js', 'MySQL', 'HTML / CSS', 'Docker'],
+  },
+  {
+    id: 'yowl',
+    titre: 'Yowl',
+    categorie: 'dev',
+    resume: "Concevoir une application mobile innovante : maquettes et marketing.",
+    texte: "Imaginer une application mobile innovante uniquement à partir de maquettes, accompagnée d'une stratégie marketing.",
+    techs: ['Maquettes', 'UX', 'Marketing'],
+  },
+];
+
+export const SKILLS = [
+  { groupe: 'Langages', items: ['Python', 'JavaScript', 'SQL', 'Java'] },
+  { groupe: 'Web', items: ['HTML', 'CSS', 'Node.js'] },
+  { groupe: 'Bases de données', items: ['MySQL', 'PostgreSQL'] },
+  { groupe: 'Outils', items: ['Git', 'Docker', 'Linux', 'n8n', 'Grafana', 'Prometheus'] },
+  {
+    groupe: 'Cybersécurité',
+    items: ['Analyse de vulnérabilités', 'Interception de requêtes (Burp)', "Détection d'intrusion (Wazuh)"],
+  },
+  { groupe: 'Langues', items: ['Anglais C1', 'Espagnol B1'] },
+];

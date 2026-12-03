@@ -1,0 +1,16 @@
+# Déploiement Netlify du portfolio (app Create React App dans un sous-dossier)
+[build]
+  base    = "Portfolio_react/my-app"
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Netlify met CI=true, ce qui transforme les warnings ESLint en erreurs de build
+  CI = "false"
+
+# JS/CSS de build : noms hashés, donc cache long sans risque
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

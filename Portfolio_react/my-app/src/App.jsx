@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig, useScroll, useSpring } from 'framer-motion';
 import './App.css';
 import DundieImg from './assets/dundie-removebg-preview.png';
 import { LINKS, CATEGORIES, PROJETS, SKILLS } from './data';
@@ -11,6 +11,19 @@ const DRAWERS = [
   { id: 'data', label: 'Data & IA', code: 'D' },
   { id: 'dev', label: 'Développement', code: 'E' },
 ];
+
+const ROOMS = [
+  { id: 'bureau', label: 'Bureau' },
+  { id: 'archives', label: 'Archives' },
+  { id: 'rh', label: 'RH' },
+  { id: 'accueil', label: 'Messages' },
+];
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+  return <motion.div className="progress" style={{ scaleX }} aria-hidden="true" />;
+}
 
 const pop = {
   initial: { opacity: 0, y: 24 },
@@ -219,7 +232,22 @@ export default function MyApp() {
   const [showFile, setShowFile] = useState(false);
   const [drawer, setDrawer] = useState('all');
   const [toast, setToast] = useState(null);
+  const [active, setActive] = useState('bureau');
+  const [scrolled, setScrolled] = useState(false);
   const buffer = useRef('');
+
+  useEffect(() => {
+    if (!entered) return undefined;
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    ROOMS.forEach((r) => { const el = document.getElementById(r.id); if (el) io.observe(el); });
+    return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); };
+  }, [entered]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -257,15 +285,18 @@ export default function MyApp() {
     <MotionConfig reducedMotion="user">
       <div className="office">
         {/* Annuaire des bureaux */}
-        <header className="directory">
+        <ScrollProgress />
+        <header className={`directory ${scrolled ? 'directory--scrolled' : ''}`}>
           <a href="#bureau" className="directory__brand">
             <Dundie className="dundie--xs" /> Epitech Paper Co.
           </a>
           <nav className="directory__links">
-            <a href="#bureau">Bureau</a>
-            <a href="#archives">Archives</a>
-            <a href="#rh">RH</a>
-            <a href="#accueil">Messages</a>
+            {ROOMS.map((r) => (
+              <a key={r.id} href={`#${r.id}`} className={active === r.id ? 'is-active' : ''}>
+                {active === r.id && <motion.span layoutId="room-pill" className="directory__pill" />}
+                <span>{r.label}</span>
+              </a>
+            ))}
           </nav>
           <a className="directory__cv" href={LINKS.cv} download="CV_Aymeric_Deroudilhe.pdf">📄 CV</a>
         </header>
